@@ -4,6 +4,16 @@ What changed in each version of PingDrop, newest first. The Mac app is under
 [Releases](https://github.com/Neerajreddyapi/Pingdrop/releases/latest) and the Android app is on
 [Google Play](https://play.google.com/store/apps/details?id=com.app.pingdrop).
 
+## PingDrop 1.5.4
+
+<sub>1 December 2026</sub>
+
+- **Pro, confirmed** — Pro on your Mac is now confirmed by PingDrop's server with Google Play (or
+  with your promo code), so it can't be switched on by a modified copy of the app. Nothing changes
+  for you: your phone does it in the background, and it keeps working offline.
+
+Update both apps to 1.5.4 — until both are updated, everything works as it did in 1.5.3.
+
 ## PingDrop 1.5.3
 
 <sub>16 November 2026</sub>
