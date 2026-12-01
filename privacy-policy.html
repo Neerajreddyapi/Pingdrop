@@ -36,7 +36,7 @@
 <body>
 
 <h1>PingDrop — Privacy Policy</h1>
-<p class="sub">Effective 26 October 2026 · Applies to PingDrop for Android and PingDrop for Mac ·
+<p class="sub">Effective 1 December 2026 · Applies to PingDrop for Android and PingDrop for Mac ·
 Contact <a href="mailto:pingdrop.support@gmail.com">pingdrop.support@gmail.com</a></p>
 <p>PingDrop is developed by Neeraj Reddy. It connects your Android phone to your Mac so your
 notifications, clipboard and files can move between them.</p>
@@ -61,15 +61,16 @@ notifications, clipboard and files can move between them.</p>
 <hr>
 
 <h2 id="short">1. The short version</h2>
-<p>PingDrop has <strong>no servers</strong>. There is no account to create, nothing to log in to, and
+<p>PingDrop has <strong>no servers for your data</strong>. There is no account to create, nothing to log in to, and
 no backend that your data passes through. Everything PingDrop reads is encrypted on the device
 that reads it and sent <strong>directly to your other device</strong>, over your own Wi-Fi network
 or a direct Bluetooth link. The developer cannot see any of it, because none of it is ever sent
 anywhere the developer controls.</p>
 <p>The exceptions are the services of Google that the Android app uses — advertising in the free
 version, Google Play Billing for purchases, and Google Play for update checks — each described
-below — and, only if you enter a promo code, one request to check it (section 8). The Mac app makes
-no internet connections at all.</p>
+below — and two small checks with PingDrop's website: if you have PingDrop Pro, one to confirm it
+(the Pro pass), and, only if you enter a promo code, one to check that code (both in section 8). The
+Mac app's only internet connection is its check for PingDrop updates (section 3).</p>
 
 <hr>
 
@@ -128,8 +129,11 @@ other needs an update.</p>
 <hr>
 
 <h2 id="mac">3. What the Mac app reads, and where it goes</h2>
-<p>The Mac app makes <strong>no internet connections</strong>. Everything below stays on your Mac, or
-goes encrypted only to your paired phone.</p>
+<p>The Mac app's only internet connection is its <strong>update check</strong>: it reads the list of
+PingDrop versions from getpingdrop.vercel.app and, if you choose to update, downloads the new version
+from GitHub. It sends nothing about you or your Mac beyond what any web request carries (the app's
+version), and you can turn automatic checks off in Preferences → Updates. Everything below stays on
+your Mac, or goes encrypted only to your paired phone.</p>
 <ul>
   <li><strong>Your clipboard</strong> — only when Mac → phone clipboard sync is on, to send what you
   copy to your phone. Concealed and transient content (passwords) is skipped.</li>
@@ -342,14 +346,32 @@ this policy — open in your browser or the Play Store. Those sites have their o
 phone), the phone sends <strong>only that code</strong> once to getpingdrop.vercel.app, which checks it
 against the developer's list of codes, marks it used and answers until when Pro lasts. Nothing else is
 sent — no name, account, device ID or anything from your phone — and the list keeps only the code and
-when it was used. After that, the end date is kept on your phone and nothing more is sent.</p>
+when it was used. After that, the end date is kept on your phone; the code is only sent again to renew
+your Pro pass (below).</p>
+
+<h3>Confirming PingDrop Pro (the Pro pass)</h3>
+<p>Since version 1.5.4, when you have PingDrop Pro your phone confirms it with getpingdrop.vercel.app,
+so that your Mac can turn on its Pro features. The phone sends two things:</p>
+<ul>
+  <li>your <strong>Google Play purchase token</strong> — a code Google Play gives the app for your
+  purchase, not your name, email or payment details — or, if your Pro comes from a promo code, that
+  code; and</li>
+  <li>your <strong>pairing ID</strong> — the short one-way ID described in section 6, which cannot be
+  turned back into your pairing key.</li>
+</ul>
+<p>The website asks Google Play whether the purchase is valid (or checks the code against the list of
+codes, without changing anything) and answers with a <strong>signed pass</strong> for that pairing,
+valid for 60 days. Your phone gives the pass to your Mac, which checks the signature before turning
+Pro on. The phone renews the pass about every two weeks while you have Pro; if you don't have Pro,
+nothing is sent. The website does not save the token, the code request or the pairing ID. Like any
+website, its hosting provider (Vercel) keeps short-lived request logs (time and network address).</p>
 
 <hr>
 
 <h2 id="not">9. What PingDrop does not do</h2>
 <ul>
   <li>No analytics, tracking or third-party crash-reporting SDK</li>
-  <li>No developer-operated server for your data; the only thing ever sent to the developer is a promo code you choose to enter</li>
+  <li>No developer-operated server for your data; the only things ever sent to the developer are a promo code you choose to enter and, if you have Pro, what's needed to confirm it (section 8)</li>
   <li>No account, sign-in, email collection or user profile</li>
   <li>No selling or sharing of personal data with third parties, other than the advertising
   described above</li>
@@ -368,7 +390,7 @@ when it was used. After that, the end date is kept on your phone and nothing mor
 <tr><td>Notification access</td><td>To mirror your notifications to your Mac, and to reply to them (Pro). The core feature.</td></tr>
 <tr><td>Bluetooth (scan, connect, advertise)</td><td>To find and connect to your Mac when Wi-Fi is unavailable.</td></tr>
 <tr><td>Location (approximate &amp; precise)</td><td><strong>Required by Android 11 and below for any Bluetooth scan.</strong> PingDrop never requests, reads, stores or sends your location. On Android 12 and later it is not requested at all — the Bluetooth scan is flagged <code>neverForLocation</code>.</td></tr>
-<tr><td>Internet, network and Wi-Fi state, Wi-Fi multicast</td><td>To talk to your Mac on your local network and find it there. PingDrop's own traffic never leaves your network; the only internet requests are made by Google's ads, billing and update services — and, if you enter a promo code, one request to check it.</td></tr>
+<tr><td>Internet, network and Wi-Fi state, Wi-Fi multicast</td><td>To talk to your Mac on your local network and find it there. PingDrop's own traffic never leaves your network; the only internet requests are made by Google's ads, billing and update services — and the promo-code and Pro pass checks described in section 8.</td></tr>
 <tr><td>Foreground service (connected device)</td><td>To keep the link to your Mac while the app is in the background.</td></tr>
 <tr><td>Post notifications</td><td>For the status notification, transfer progress, and Pro alerts and reminders.</td></tr>
 <tr><td>Camera</td><td>To scan the pairing QR code, and — only while you use them — for Phone as a webcam and Photo from your phone (Pro). Nothing is recorded or kept.</td></tr>
@@ -412,7 +434,8 @@ when it was used. After that, the end date is kept on your phone and nothing mor
   <li><strong>Remove everything:</strong> uninstalling PingDrop deletes all of its data from your phone.
   On the Mac, delete the app; its data is removed with its app container.</li>
 </ul>
-<p>There is no server-side data to request the deletion of, because there is no server.</p>
+<p>There is no server-side data to request the deletion of: PingDrop's website keeps no record of
+Pro pass or promo-code checks, apart from the code list noting when each code was used.</p>
 
 <hr>
 
@@ -420,7 +443,8 @@ when it was used. After that, the end date is kept on your phone and nothing mor
 <p>If this policy changes in a way that matters, the effective date at the top will be updated, and
 the change will be described here. <em>18 October 2026: added Phone calls on your Mac (section 4), two optional Android permissions for it (section 10), and the Mac's diagnostics log (section 5). 26 October 2026: added the walk-away lock (section 4), the
 Mac's desktop widget, Siri and Shortcuts (section 4), how calls are recognised (section 4), the
-phone's diagnostics log (section 5), and the pairing ID (section 6).</em> Continuing to use PingDrop after a change means you accept the
+phone's diagnostics log (section 5), and the pairing ID (section 6). 1 December 2026: added the
+Pro pass check (section 8), and described the Mac app's update check (sections 1 and 3).</em> Continuing to use PingDrop after a change means you accept the
 revised policy.</p>
 <p>Questions about this policy or about how PingDrop handles your data:
 <a href="mailto:pingdrop.support@gmail.com">pingdrop.support@gmail.com</a></p>
